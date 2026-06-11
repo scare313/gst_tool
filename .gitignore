@@ -14,6 +14,7 @@ dist/
 node_modules/
 apps/frontend/dist/
 coverage/
+*.tsbuildinfo
 
 # Env / secrets
 .env
@@ -25,3 +26,6 @@ coverage/
 Thumbs.db
 .idea/
 .vscode/
+
+# Local tooling (machine-specific paths)
+.claude/
