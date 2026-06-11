@@ -1,0 +1,116 @@
+GST Information
+- GST No.
+- File Type : Monthly or Quaterly
+- Return Month
+- Return Year
+
+Import Platform Data
+- Meesho 
+- - Download Path
+Meesho Panel -> Payments -> Download GST Reports
+Upload Files:
+- - tcs_sales.xlsx
+- - tcs_sales_return.xlsx
+Download Path: (Meesho Panel -> Payments -> Tax Invoice).
+- - Tax_invoice_details.xlsx
+Unzip the file and upload only the Excel (Tax_invoice_details.xlsx) file.
+
+- - After Upload Display
+File uploaded successfully
+Particulars	Info
+Success Record	193
+Net Sale	34664.77
+
+
+- Amazon B2C
+- - Download Path
+Reports -> Manage Taxes -> GST Monthly Reports -> Download Report -> Select Merchant Tax Report (MTR) -> select (B2C) -> Select Year and Month -> Download Report.
+MTR_B2C File
+- - After Upload Display
+File uploaded successfully
+Particulars	Info
+Success Record	23
+Taxable Sale	6056.15
+
+
+- Amazon B2B
+- - Download Path
+Reports -> Manage Taxes -> GST Monthly Reports -> Download Report -> Select Merchant Tax Report (MTR) -> select (B2B) -> Select Year and Month -> Download Report.
+MTR_B2B File
+- - After Upload Display
+File uploaded successfully
+Particulars	Info
+Success Record	2
+Taxable Sale	569.52
+
+- Flipkart
+- - Download Path
+Flipkart Portal -> Report -> Reports Center -> Request New Report -> Tax Reports -> Sales report
+- - After Upload Display
+File uploaded successfully
+Particulars	Info
+Success Record	49
+Taxable Sale	5398.13
+
+- Click On Generate Report
+- Below report is generated in a nice table format
+GSTR1 Report
+Generated GSTR1 report, download it in Excel or JSON format.
+
+4A - B2B Regular
+No. of records	Taxable Value (₹)	Integrated tax (₹)	Central tax (₹)	State/UT tax (₹)	Invoice (₹)	Option
+2	569.52	28.48	0.00	0.00	598.00	
+
+7 - B2CS (Others)
+No. of records	Taxable Value (₹)	Integrated tax (₹)	Central tax (₹)	State/UT tax (₹)	Invoice (₹)	Option
+30	46,119.05	2,062.51	121.73	121.73	48,425.00	
+
+12 - HSN
+No. of records	Taxable Value (₹)	Integrated tax (₹)	Central tax (₹)	State/UT tax (₹)	Invoice (₹)	Option
+1	569.52	28.48	0.00	0.00	598.00	
+
+13 - Documents Issued
+Type	Sr. No. From	Sr. No. To	Total number	
+Invoices for outward supply	hdkml271	hdkml27235	193	
+Credit Note	hdkml27C1	hdkml27C60	47	
+Credit Note	hdkml27CM1	hdkml27CM16	16	
+Invoices for outward supply	IN-1	IN-26	24	
+Credit Note	CN-1	CN-1	1	
+Invoices for outward supply	LWAEU4B270000001	LWAEU4B270000033	33	
+Credit Note	MFAEOH3270000001	MFAEOH3270000011	11	
+Credit Note	LYAEFC6270000001	LYAEFC6270000004	4	
+
+14 - Supplies made through E-Commerce Operators u/s 52
+Portal	GSTIN of Ecommerce (Not Your GSTIN)	Net Value of Supplies (₹)	Integrated tax (₹)	Central tax (₹)	State/UT tax (₹)	
+Meesho	27AARCM9332R1CO	34,664.77	1,598.67	67.29	67.29	
+Amazon	27AAICA3918J1CT	6,625.67	274.37	28.48	28.48	
+Flipkart	27AACCF0683K1CS	5,398.13	217.95	25.96	25.96	
+
+-----------------Manage Data Tab-----------------------
+Incase you want to edit any of the field of any invoice
+Date	Inv. No.	State	Taxable	IGST	SGST	CGST	Invoice	Rate	Edit
+
+for B2B
+Date	Inv. No.	GSTIN	Taxable	IGST	SGST	CGST	Invoice	Rate	Edit
+
+Incase the GST of buyer is canceled we can just remove the GST number from here and it will be treated as B2C
+
+Manage of Imported Data
+You can view, edit, or delete individual invoices and platform data.
+
+ meesho
+Month	B2B Sales	B2C Sales	CDNR	Nil Rated	HSN	
+May	0.00	34,664.77	0.00	0.00	34,664.77	
+ amazon
+Month	B2B Sales	B2C Sales	CDNR	Nil Rated	HSN	
+May	569.52	6,056.15	0.00	0.00	6,625.67	
+ flipkart
+Month	B2B Sales	B2C Sales	CDNR	Nil Rated	HSN	
+May	0.00	5,398.13	0.00	0.00	5,398.13	
+
+
+
+-----------------TCS Report Comparision-----------------
+
+Upload GST Portal TCS Report:
+GST Portal -> Services -> Returns -> TDS and TCS credit receveid -> Select Period -> Prepare Online -> Preview Draft TDS and TCS credit received (Excel)

@@ -1,0 +1,48 @@
+# Local development environment for the GST SaaS monorepo.
+# Brings up PostgreSQL, the FastAPI backend, and the React frontend.
+# Production hosting is separate (see TECH_STACK.md) — this is for dev only.
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: gst
+      POSTGRES_PASSWORD: gst
+      POSTGRES_DB: gst
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U gst -d gst"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./apps/backend
+    environment:
+      ENVIRONMENT: development
+      DATABASE_URL: postgresql+asyncpg://gst:gst@db:5432/gst
+      CORS_ORIGINS: '["http://localhost:5173"]'
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    # Live reload for development; the image's default CMD runs without --reload.
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
+    volumes:
+      - ./apps/backend:/app
+
+  frontend:
+    build:
+      context: ./apps/frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+
+volumes:
+  db_data:
