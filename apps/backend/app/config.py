@@ -34,6 +34,15 @@ class Settings(BaseSettings):
     # CORS — comma-separated origins for the frontend during development.
     cors_origins: list[str] = Field(default_factory=lambda: ["http://localhost:5173"])
 
+    # File upload limits
+    max_upload_bytes: int = 52_428_800  # 50 MB
+
+    # Local object storage root (dev only; production uses S3)
+    storage_local_root: str = "/tmp/gst_uploads"  # noqa: S108
+
+    # Seller state code (Maharashtra) — seeded reference data
+    seller_state_code: str = "27"
+
 
 @lru_cache
 def get_settings() -> Settings:
